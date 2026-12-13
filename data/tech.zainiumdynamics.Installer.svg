@@ -1,7 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
-  <!-- Zainium Installer icon — simple drive + arrow -->
-  <rect x="16" y="36" width="96" height="64" rx="10" fill="#1a1b26" stroke="#7aa2f7" stroke-width="4"/>
-  <rect x="28" y="52" width="72" height="8" rx="2" fill="#7aa2f7" opacity="0.5"/>
-  <rect x="28" y="68" width="48" height="8" rx="2" fill="#9ece6a" opacity="0.7"/>
-  <path d="M64 20 L64 48 M52 36 L64 48 L76 36" stroke="#bb9af7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Zainium Installer icon — download arrow into a drive -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#24283b"/>
+      <stop offset="1" stop-color="#16161e"/>
+    </linearGradient>
+    <linearGradient id="arr" x1="64" y1="25" x2="64" y2="83" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7aa2f7"/>
+      <stop offset="1" stop-color="#bb9af7"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="128" height="128" rx="28" fill="url(#bg)"/>
+  <path d="M56.6 25 H71.4 V57.9 H87 L64 83.2 L41 57.9 H56.6 Z" fill="url(#arr)"/>
+  <rect x="30.1" y="92.2" width="67.8" height="12.8" rx="3.6" fill="#414868"/>
+  <circle cx="90.2" cy="98.6" r="2.6" fill="#9ece6a"/>
 </svg>
