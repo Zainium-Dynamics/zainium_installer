@@ -705,6 +705,12 @@ func (e *Engine) configure() error {
 	} else if err := os.Mkdir(home, 0o700); err != nil {
 		return err
 	}
+	sk := filepath.Join(e.root(), "overlayer/syshub/etc/skel")
+	if _, err := os.Stat(sk); err == nil {
+		if err := copytree.Copy(sk, home, copytree.Options{Owner: owner}); err != nil {
+			return err
+		}
+	}
 	if err := t.DropInstallerPin(home); err != nil {
 		return err
 	}
