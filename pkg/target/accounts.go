@@ -180,6 +180,9 @@ func (t Target) AddUser(u plan.User, rootPassword string, groups []string) (int,
 	if !u.Admin {
 		groups = slices.DeleteFunc(slices.Clone(groups), func(g string) bool { return g == "wheel" })
 	}
+	if !slices.Contains(groups, "dialout") {
+		groups = append(groups, "dialout") // serial upload (Arduino etc.)
+	}
 	for _, rel := range []string{"etc/group", "etc/gshadow"} {
 		if tb := tabs[rel]; tb != nil {
 			tb.members(3, func(g string, m []string) []string {
